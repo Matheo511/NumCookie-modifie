@@ -248,6 +248,15 @@ void app_init(void) {
   memset(&SV, 0, sizeof SV);
   int r = save_load(&E, &SV);
   have_save = r == SAVE_LOADED || r == SAVE_RECOVERED;
+
+  /* One-time recovery profile for the player's previous progress. */
+  if (r == SAVE_NONE) {
+    E.prestige = 4.0;
+    E.ascensions = 1;
+    econ_buy_heaven(&E, 0); /* Angel Fingers: 1 chip */
+    econ_buy_heaven(&E, 1); /* Heavenly Dough: 3 chips */
+    if (save_write(&E, &SV)) have_save = true;
+  }
   title_sel = 0;
   save_timer = AUTOSAVE_TICKS;
   set_state(GS_TITLE);
