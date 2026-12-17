@@ -1,0 +1,51 @@
+{
+  "_note": "Game metadata. The live catalogue is the site (static G in website/prototype/project/NumGames.dc.html) and the database rows in db/numgames/012_new_games.sql and 011_builds.sql (added on branch feature/numcookie-n0120, 2026-10-15, NOT published). Statuses follow CLAUDE.md (device / emulator / untested / unsupported).",
+  "slug": "numcookie",
+  "name": "NumCookie",
+  "version": "1.0.0",
+  "category": "Strategy",
+  "genre": "Idle clicker",
+  "published_file": "db/numgames/files/games/numcookie/1.0.0/numcookie.nwa",
+  "short_description": "Build your cookie empire on your NumWorks calculator! Click, automate production, unlock powerful upgrades, earn achievements and ascend to grow even faster. Your progress is saved so you can keep building your empire across multiple sessions.",
+  "catalog_description": "A polished Cookie Clicker-inspired incremental game for NumWorks, featuring automatic production, upgrades, achievements, prestige and persistent progression.",
+  "genres": ["idle", "incremental", "clicker", "strategy"],
+  "inspiration": "Cookie Clicker (Orteil and Opti): the idea of clicking a cookie and buying buildings. No code, art, names or text from it.",
+  "requested_by": "A game request received through mynumgames.com (the requester's identity is not recorded here).",
+  "controls": {
+    "ok": "click the cookie",
+    "up/down": "choose in the shop and menus",
+    "left/right": "buildings / upgrades",
+    "exe": "buy the chosen item",
+    "shift": "buy x1, x10 or max",
+    "alpha": "catch a golden cookie",
+    "back": "menu (achievements, prestige, statistics, controls, save, quit to title)",
+    "var": "achievements",
+    "toolbox": "statistics",
+    "home": "save and quit"
+  },
+  "build": {
+    "file": "numcookie.nwa",
+    "object_key": "games/numcookie/1.0.0/numcookie.nwa",
+    "size_bytes": 123640,
+    "sha256": "f3787c912166e22485885a60f9f849a622b4101c6c7d75687b004ba13b246b05",
+    "toolchain": "Arm GNU Toolchain 14.2.Rel1 (arm-none-eabi-gcc 14.2.1), nwlink 0.0.19",
+    "static_ram_bytes": 18440,
+    "saves_progress": true,
+    "save_files": ["numcookie1.sav", "numcookie2.sav"],
+    "save_bytes_each": 176
+  },
+  "models": {
+    "N0120": {"status": "emulator", "file": "numcookie.nwa", "evidence": "tools/emu_check.py: the real .nwa in brand/tools/emu.py (N0120 memory layout), 4 launches sharing one storage: saved, quit, relaunched, restored; abrupt stop recovered from the autosave. NOT tested on a real calculator: docs/N0120_TEST_PLAN.md must pass before publication."},
+    "N0115": {"status": "untested", "file": "numcookie.nwa"},
+    "N0110": {"status": "untested", "file": "numcookie.nwa"}
+  },
+  "license": "GPL-3.0 (links games/common/epsilon_app.h and epsilon_files.h from NumPlay)",
+  "screenshots": [
+    "docs/screenshots/title.png",
+    "docs/screenshots/bakery.png",
+    "docs/screenshots/golden_cookie.png",
+    "docs/screenshots/upgrades.png",
+    "docs/screenshots/achievements.png",
+    "docs/screenshots/prestige.png"
+  ]
+}
